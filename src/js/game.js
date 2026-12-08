@@ -1475,8 +1475,33 @@
     updateCoinUI();
   }
 
+  function isLocalOrPrivateHost(hostname) {
+    const h = String(hostname || '').toLowerCase();
+    return (
+      h === 'localhost' ||
+      h === '127.0.0.1' ||
+      h === '[::1]' ||
+      h === '::1' ||
+      h === '0.0.0.0' ||
+      /^10\./.test(h) ||
+      /^192\.168\./.test(h) ||
+      /^172\.(1[6-9]|2\d|3[0-1])\./.test(h)
+    );
+  }
+
   function getWalletApiBase() {
-    return String(window.ARROW_PUZZLE_API_BASE || '').replace(/\/+$/, '');
+    const raw = String(window.ARROW_PUZZLE_API_BASE || '').trim().replace(/\/+$/, '');
+    if (!raw) return '';
+    try {
+      const targetHost = new URL(raw, window.location.href).hostname;
+      const pageHost = window.location && window.location.hostname;
+      if (pageHost && !isLocalOrPrivateHost(pageHost) && isLocalOrPrivateHost(targetHost)) {
+        return '';
+      }
+    } catch (error) {
+      return '';
+    }
+    return raw;
   }
 
   function makeWalletRequestId() {
@@ -1601,10 +1626,16 @@
   }
 
   // Load server balance (also uploads any changes made while offline).
-  globalWalletReady = refreshGlobalWalletFromServer();
-  window.addEventListener('focus', () => {
+  if (getWalletApiBase()) {
     globalWalletReady = refreshGlobalWalletFromServer();
-  });
+    window.addEventListener('focus', () => {
+      globalWalletReady = refreshGlobalWalletFromServer();
+    });
+    // Retry syncing every 20s in case the server was started after the game.
+    setInterval(() => { if (readWalletQueue().length) globalWalletReady = refreshGlobalWalletFromServer(); }, 20000);
+  } else {
+    updateCoinUI();
+  }
   // If the game is open in another tab, keep both tabs on the same balance.
   window.addEventListener('storage', event => {
     if (event.key === 'plixGlobalCoinBalance') {
@@ -1615,8 +1646,6 @@
       }
     }
   });
-  // Retry syncing every 20s in case the server was started after the game.
-  setInterval(() => { if (readWalletQueue().length) globalWalletReady = refreshGlobalWalletFromServer(); }, 20000);
 
   function updateModeUI() {
     const timerMode = isTimedMode();
@@ -2184,7 +2213,7 @@
   }
 
   async function syncLeaderboardToServer(result) {
-    const base = window.ARROW_PUZZLE_API_BASE || '';
+    const base = getWalletApiBase();
     if (!base) return;
     try {
       const response = await fetch(`${base}/api/leaderboard/record/`, {
@@ -2203,7 +2232,7 @@
   }
 
   async function syncLeaderboardFromServer() {
-    const base = window.ARROW_PUZZLE_API_BASE || '';
+    const base = getWalletApiBase();
     if (!base) { if (leaderboardSyncNote) leaderboardSyncNote.textContent = 'Local records · connect the Django server to share scores across devices.'; return; }
     try {
       const response = await fetch(`${base}/api/leaderboard/?mode=competitive`);
