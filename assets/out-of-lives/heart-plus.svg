@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 88">
+<defs>
+ <linearGradient id="pink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9aaa"/><stop offset=".42" stop-color="#fa3b68"/><stop offset="1" stop-color="#cf123f"/></linearGradient>
+ <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#4c1d18" flood-opacity=".28"/></filter>
+</defs>
+<path d="M50 82C40 73 7 50 7 27 7 6 34 1 50 22 66 1 93 6 93 27 93 50 60 73 50 82Z" fill="#9d1435" filter="url(#shadow)"/>
+<path d="M50 76C40 67 13 47 13 28 13 12 34 7 50 29 66 7 87 12 87 28 87 47 60 67 50 76Z" fill="url(#pink)" stroke="#ffb5b8" stroke-width="2"/>
+<path d="M24 20Q34 12 42 23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".92"/>
+<text x="50" y="53" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#fffdf4" stroke="#bd1642" stroke-width="1.5" paint-order="stroke">+1</text>
+</svg>

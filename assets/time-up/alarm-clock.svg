@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" role="img" aria-label="Glossy pink alarm clock">
+<defs>
+  <linearGradient id="bellGold" x1="0" y1="0" x2=".15" y2="1">
+    <stop stop-color="#fff49b"/><stop offset=".34" stop-color="#ffd34b"/>
+    <stop offset=".72" stop-color="#ee9d17"/><stop offset="1" stop-color="#a85b0d"/>
+  </linearGradient>
+  <linearGradient id="bellSide" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#d98213"/><stop offset="1" stop-color="#9d4d0b"/>
+  </linearGradient>
+  <linearGradient id="pinkCase" x1=".15" y1="0" x2=".8" y2="1">
+    <stop stop-color="#ff9eb7"/><stop offset=".32" stop-color="#ff5c8b"/>
+    <stop offset=".72" stop-color="#e72562"/><stop offset="1" stop-color="#a90d45"/>
+  </linearGradient>
+  <linearGradient id="caseSide" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#cf1e59"/><stop offset="1" stop-color="#8d0d3a"/>
+  </linearGradient>
+  <linearGradient id="dial" x1=".2" y1="0" x2=".75" y2="1">
+    <stop stop-color="#fff"/><stop offset=".58" stop-color="#fff8f6"/><stop offset="1" stop-color="#ffe3e9"/>
+  </linearGradient>
+  <linearGradient id="leg" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#f7c2df"/><stop offset="1" stop-color="#b66b9b"/>
+  </linearGradient>
+  <filter id="clockShadow" x="-35%" y="-30%" width="180%" height="190%">
+    <feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#63301c" flood-opacity=".34"/>
+  </filter>
+  <filter id="shineBlur" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2.5"/>
+  </filter>
+</defs>
+<g filter="url(#clockShadow)">
+  <!-- bells -->
+  <path d="M47 56C22 34 28 9 51 8 72 7 88 29 91 52Z" fill="url(#bellGold)" stroke="#a95d12" stroke-width="4"/>
+  <path d="M149 52C153 29 169 7 190 8 213 9 219 34 193 56Z" fill="url(#bellGold)" stroke="#a95d12" stroke-width="4"/>
+  <path d="M43 27Q56 14 70 29M171 29Q185 14 198 27" fill="none" stroke="#fff5a6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M52 57L39 44M188 57L201 44" fill="none" stroke="#d88a13" stroke-width="5" stroke-linecap="round"/>
+  <!-- legs -->
+  <path d="M76 184L58 219Q52 231 66 235L91 235 108 197Z" fill="url(#leg)" stroke="#a85c91" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M164 184L182 219Q188 231 174 235L149 235 132 197Z" fill="url(#leg)" stroke="#a85c91" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M62 225L88 225M152 225L178 225" stroke="#fbd9ed" stroke-width="4" stroke-linecap="round"/>
+  <!-- case lower extrusion -->
+  <circle cx="120" cy="124" r="91" fill="url(#caseSide)" stroke="#971044" stroke-width="5"/>
+  <circle cx="120" cy="116" r="88" fill="url(#pinkCase)" stroke="#a90d45" stroke-width="5"/>
+  <circle cx="120" cy="116" r="70" fill="url(#dial)" stroke="#ffc2d1" stroke-width="7"/>
+  <circle cx="120" cy="116" r="63" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
+  <!-- clock marks -->
+  <g fill="#f08aa6">
+    <circle cx="120" cy="61" r="3.3"/><circle cx="175" cy="116" r="3.3"/>
+    <circle cx="120" cy="171" r="3.3"/><circle cx="65" cy="116" r="3.3"/>
+  </g>
+  <g fill="#f4a0b5">
+    <circle cx="159" cy="77" r="2.3"/><circle cx="159" cy="155" r="2.3"/>
+    <circle cx="81" cy="155" r="2.3"/><circle cx="81" cy="77" r="2.3"/>
+  </g>
+  <!-- hands -->
+  <path d="M120 116L120 78" stroke="#8f1745" stroke-width="8" stroke-linecap="round"/>
+  <path d="M120 116L151 105" stroke="#8f1745" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="120" cy="116" r="9" fill="#b71954" stroke="#8f1745" stroke-width="2"/>
+  <!-- enamel gloss -->
+  <path d="M72 52C87 36 111 31 129 38" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".88"/>
+  <path d="M62 67Q72 54 84 52" fill="none" stroke="#ffd9e4" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+  <path d="M151 43Q170 48 179 64" fill="none" stroke="#ffd0dd" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  <path d="M48 117Q48 164 79 187" fill="none" stroke="#ffb1c7" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+</g>
+<!-- tiny highlight sparkles -->
+<path d="M27 83L31 94 42 98 31 102 27 113 23 102 12 98 23 94Z" fill="#fff3b0" opacity=".9"/>
+<path d="M210 83L213 91 221 94 213 97 210 105 207 97 199 94 207 91Z" fill="#fff3b0" opacity=".75"/>
+</svg>

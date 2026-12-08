@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" role="img" aria-label="Glossy broken pink heart">
+<defs>
+  <linearGradient id="goldEdge" x1="0" y1="0" x2="0.1" y2="1">
+    <stop stop-color="#fff6a9"/><stop offset=".28" stop-color="#ffd34d"/>
+    <stop offset=".68" stop-color="#e89a19"/><stop offset="1" stop-color="#a95b10"/>
+  </linearGradient>
+  <linearGradient id="leftFace" x1=".2" y1="0" x2=".7" y2="1">
+    <stop stop-color="#ff9eb2"/><stop offset=".3" stop-color="#ff527b"/>
+    <stop offset=".72" stop-color="#ed2858"/><stop offset="1" stop-color="#a90f3b"/>
+  </linearGradient>
+  <linearGradient id="rightFace" x1=".1" y1="0" x2=".8" y2="1">
+    <stop stop-color="#ff9caf"/><stop offset=".32" stop-color="#ff4e76"/>
+    <stop offset=".72" stop-color="#e91f52"/><stop offset="1" stop-color="#a80d39"/>
+  </linearGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#b81443"/><stop offset="1" stop-color="#710d30"/>
+  </linearGradient>
+  <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="heartShadow" x="-35%" y="-30%" width="180%" height="190%">
+    <feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#63301c" flood-opacity=".34"/>
+  </filter>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="3"/>
+  </filter>
+</defs>
+<!-- warm gold bevel and extruded lower edge -->
+<g filter="url(#heartShadow)">
+  <path d="M99 164C80 147 19 109 17 65 15 31 53 10 82 28L99 43 116 28C145 10 184 31 182 65 180 109 119 147 101 164Z"
+        fill="url(#goldEdge)" stroke="#b96b13" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M99 164C80 147 19 109 17 65 15 31 53 10 82 28L99 43 116 28C145 10 184 31 182 65 180 109 119 147 101 164Z"
+        fill="none" stroke="#fff0a0" stroke-width="2" opacity=".9"/>
+  <!-- left half -->
+  <path d="M96 153C78 138 28 103 27 65 26 39 55 22 78 36L94 51 91 70 101 84 91 103 101 119Z"
+        fill="url(#leftFace)" stroke="#b91443" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- right half -->
+  <path d="M105 153C123 138 171 103 173 65 174 39 145 22 122 36L106 51 112 70 101 84 112 103 100 119Z"
+        fill="url(#rightFace)" stroke="#b91443" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- bevel highlights -->
+  <path d="M42 51C46 32 66 29 80 43" fill="none" stroke="#fff4f4" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+  <path d="M119 42C133 28 154 34 160 50" fill="none" stroke="#fff1f4" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+  <path d="M39 62C42 49 51 44 61 43" fill="none" stroke="#ffccd6" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M138 44Q151 42 158 54" fill="none" stroke="#ffd2db" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <!-- subtle lower volume -->
+  <path d="M37 91C51 119 78 139 96 153L101 164C77 145 43 121 30 91Z" fill="url(#side)" opacity=".35"/>
+  <path d="M164 91C150 119 123 139 105 153L100 164C124 145 158 121 171 91Z" fill="url(#side)" opacity=".35"/>
+  <!-- broken seam, dark inset and bright crack edge -->
+  <path d="M97 47L90 69 103 83 92 101 107 119 100 151"
+        fill="none" stroke="#8c1035" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94 47L87 68 100 82 89 101 104 119 97 149"
+        fill="none" stroke="#ffd4dc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  <path d="M91 69L99 72M92 101L102 99M104 119L97 124"
+        fill="none" stroke="#7e0c30" stroke-width="3" stroke-linecap="round"/>
+</g>
+<!-- floating gloss accents -->
+<ellipse cx="59" cy="37" rx="19" ry="5" fill="#fff" opacity=".16" filter="url(#softGlow)"/>
+<path d="M43 57Q48 45 60 43" fill="none" stroke="url(#shine)" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+</svg>

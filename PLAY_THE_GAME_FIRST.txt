@@ -1,0 +1,13 @@
+ARROW PUZZLE — HOW TO PLAY THE REAL GAME
+
+1. Extract the complete ZIP folder first. Do not try to play from inside the ZIP preview.
+2. On Windows, double-click START_GAME.bat.
+3. Keep the black server window open while playing.
+4. Your browser will open http://localhost:8080. If it does not, open that address manually.
+5. On the home screen, press PLAY GAME. Use the bottom Levels tab to select unlocked campaign levels.
+6. Daily Challenge and Timer Mode are separate modes. Their leaderboard sync requires the optional Django server to be configured and running; normal campaign gameplay does not require a database.
+
+IMPORTANT
+- Do not open index.html directly with a file:// address. Run START_GAME.bat so the game and its assets load from a local web server.
+- The game saves campaign progress in this browser's local storage.
+- If Windows asks whether to allow Python through the firewall, allow access on Private networks only.
