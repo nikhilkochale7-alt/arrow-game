@@ -1148,6 +1148,20 @@
 
   function initCharacterUnlock() {
     if (!characterFrameImage) return;
+    const characterFrameWebp = document.getElementById('characterFrameWebp');
+    const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+    const isAppleTouchMac = typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    const isIOSOrSafari = /iPad|iPhone|iPod/i.test(ua) || isAppleTouchMac || (/AppleWebKit/i.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/i.test(ua));
+
+    // iOS/WebKit drops VP9 WebM alpha transparency and shows an opaque white box behind the cage.
+    // Serve the transparent animated WebP on Apple/WebKit while keeping the original WebM elsewhere.
+    if (isIOSOrSafari && characterFrameWebp) {
+      characterFrameImage.hidden = true;
+      try { characterFrameImage.pause(); } catch (e) {}
+      characterFrameWebp.hidden = false;
+      return;
+    }
+
     characterFrameImage.muted = true;
     characterFrameImage.loop = true;
     characterFrameImage.playsInline = true;
@@ -1156,7 +1170,13 @@
     // Some browsers pause autoplay in background tabs / low-power mode: resume on tap or tab focus.
     document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
     document.addEventListener('pointerdown', () => { if (characterFrameImage.paused) play(); }, { passive: true });
-    characterFrameImage.addEventListener('error', () => console.error('Unable to load character video:', CHARACTER_VIDEO_SRC));
+    characterFrameImage.addEventListener('error', () => {
+      console.error('Unable to load character video:', CHARACTER_VIDEO_SRC);
+      if (characterFrameWebp) {
+        characterFrameImage.hidden = true;
+        characterFrameWebp.hidden = false;
+      }
+    });
   }
 
   function updateCharacterUnlockProgress(progress, clearedCount = 0, totalCount = 0) {

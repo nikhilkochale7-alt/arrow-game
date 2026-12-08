@@ -78,7 +78,13 @@
     <!-- TOP HEADER -->
     <header class="app-header">
       <div class="header-left">
-        <button id="menuToggleBtn" class="icon-circle-btn menu-toggle-btn" aria-label="Open game menu" aria-expanded="false">☰</button>
+        <button id="menuToggleBtn" class="icon-circle-btn menu-toggle-btn" aria-label="Open game menu" aria-expanded="false">
+          <svg class="menu-bars-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6.5" x2="20" y2="6.5"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17.5" x2="20" y2="17.5"></line>
+          </svg>
+        </button>
         <div id="gameMenuPanel" class="game-menu-panel" hidden>
           <button id="menuHomeBtn" type="button"><img src="assets/ui-icons/home.svg" alt="" aria-hidden="true"><span>Home</span></button>
           <button id="menuMuteBtn" type="button">🔊 <span>Mute sound</span></button>
@@ -99,7 +105,7 @@
       </div>
       <div class="header-right">
         <div id="coinWallet" class="coin-wallet" hidden aria-label="Coin balance">
-          <span aria-hidden="true">🪙</span><strong id="coinBalance">0</strong>
+          <img class="coin-wallet-icon" src="assets/time-up/coin.svg" alt="" aria-hidden="true"><strong id="coinBalance">0</strong>
         </div>
       </div>
     </header>
@@ -129,7 +135,7 @@
       </div>
       <div class="hud-right-slot">
         <div id="timerPill" class="timer-pill" hidden aria-live="off" aria-label="Time remaining">
-          <span aria-hidden="true">⏱</span><strong id="timerDisplay">10:00</strong>
+          <img class="timer-pill-icon" src="assets/cute/timer.svg" alt="" aria-hidden="true"><strong id="timerDisplay">10:00</strong>
         </div>
       </div>
     </div>
@@ -277,6 +283,8 @@
             <video id="characterFrameImage" class="character-frame-image" src="assets/character/character-unlock.webm"
               poster="assets/character/character-unlock-poster.png" autoplay loop muted playsinline preload="auto"
               disablepictureinpicture aria-label="Rescue hero animation"></video>
+            <img id="characterFrameWebp" class="character-frame-image" src="assets/character/character-unlock.webp"
+              alt="Rescue hero animation" hidden>
           </div>
         </aside>
       </div>
@@ -288,13 +296,34 @@
     <!-- BOTTOM FLOATING ACTION CONTROLS -->
     <footer class="bottom-controls">
       <button id="hintBtn" class="tool-circle-btn" aria-label="Idea hint" title="Find a safe arrow">
-        <span class="btn-icon">💡</span>
+        <span class="btn-icon">
+          <svg class="tool-svg-icon hint-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0-3.75 10.68c.67.55 1.15 1.3 1.25 2.15V17h5v-1.17c.1-.85.58-1.6 1.25-2.15A6 6 0 0 0 12 3Z" fill="#FFD84D" stroke="#C98A1A" stroke-width="1.35" stroke-linejoin="round"/>
+            <path d="M9.6 7.5a3.5 3.5 0 0 1 2.9-1.5" fill="none" stroke="#FFF9D6" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="9.5" y="17.2" width="5" height="2" rx="1" fill="#A07B62"/>
+            <path d="M10.4 19.6h3.2a1.2 1.2 0 0 1-1.2 1.2h-.8a1.2 1.2 0 0 1-1.2-1.2Z" fill="#754B35"/>
+          </svg>
+        </span>
         <span id="hintBadge" class="badge-count">3</span>
       </button>
-      <button id="gridBoosterBtn" class="tool-circle-btn grid-booster-btn" aria-label="Grid booster" title="Show arrow exit guides">▤</button>
+      <button id="gridBoosterBtn" class="tool-circle-btn grid-booster-btn" aria-label="Grid booster" title="Show arrow exit guides">
+        <svg class="tool-svg-icon grid-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="5" y="5" width="14" height="14" rx="2.2" stroke="#754B35" stroke-width="1.9"/>
+          <line x1="5" y1="9.6" x2="19" y2="9.6" stroke="#754B35" stroke-width="1.5"/>
+          <line x1="5" y1="14.3" x2="19" y2="14.3" stroke="#754B35" stroke-width="1.5"/>
+          <line x1="9.6" y1="5" x2="9.6" y2="19" stroke="#754B35" stroke-width="1.5"/>
+          <line x1="14.3" y1="5" x2="14.3" y2="19" stroke="#754B35" stroke-width="1.5"/>
+        </svg>
+      </button>
 
       <div class="arrow-custom-control-wrap">
-        <button id="arrowThicknessBtn" class="tool-circle-btn arrow-custom-btn" aria-label="Arrow thickness" title="Change arrow thickness" aria-expanded="false">↔</button>
+        <button id="arrowThicknessBtn" class="tool-circle-btn arrow-custom-btn" aria-label="Arrow thickness" title="Change arrow thickness" aria-expanded="false">
+          <svg class="tool-svg-icon arrow-size-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <line x1="4.5" y1="12" x2="19.5" y2="12" stroke="#754B35" stroke-width="2.1" stroke-linecap="round"/>
+            <polyline points="8.2 8.2 4.5 12 8.2 15.8" stroke="#754B35" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="15.8 8.2 19.5 12 15.8 15.8" stroke="#754B35" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
         <div id="arrowThicknessPanel" class="arrow-custom-popover arrow-size-popover" hidden>
           <span class="arrow-color-title">Arrow size</span>
           <div class="arrow-size-presets" role="group" aria-label="Choose arrow size">
@@ -318,7 +347,15 @@
       </div>
 
       <div class="arrow-custom-control-wrap">
-        <button id="arrowColorBtn" class="tool-circle-btn arrow-custom-btn" aria-label="Arrow color" title="Change arrow color" aria-expanded="false">🎨</button>
+        <button id="arrowColorBtn" class="tool-circle-btn arrow-custom-btn" aria-label="Arrow color" title="Change arrow color" aria-expanded="false">
+          <svg class="tool-svg-icon palette-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.2c-5 0-9 3.7-9 8.4 0 4.2 3.4 7.4 7.5 7.4 1.3 0 2.2-.8 2.2-1.9 0-.5-.2-.9-.5-1.3-.3-.4-.4-.7-.4-1.1 0-.9.8-1.6 1.8-1.6h2c2.9 0 5.4-2.2 5.4-5.1 0-2.8-4-4.8-9-4.8Z" fill="#E9C7A3" stroke="#8C5B3C" stroke-width="1.35" stroke-linejoin="round"/>
+            <circle cx="8" cy="9.4" r="1.5" fill="#E35D52"/>
+            <circle cx="11.6" cy="7.2" r="1.5" fill="#F2B830"/>
+            <circle cx="15.6" cy="8.4" r="1.5" fill="#4D88D6"/>
+            <circle cx="7.4" cy="13.4" r="1.5" fill="#64A55B"/>
+          </svg>
+        </button>
         <div id="arrowColorPanel" class="arrow-custom-popover arrow-color-popover" hidden>
           <span class="arrow-color-title">Arrow color</span>
           <div class="arrow-color-swatches">
