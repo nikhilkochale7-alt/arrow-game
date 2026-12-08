@@ -10926,13 +10926,482 @@ button, .btn-primary, .primary-btn, .modal-primary-btn,
 
 
 /* =========================================================
-   USER UPDATE — add clear breathing room above the bottom
-   floating tool bar on portrait phones. The red markup is
-   not part of the game; only the marked 18px gap is applied.
+   UNIFIED ALL-DEVICE RESPONSIVE & GAP-FREE LAYOUT PASS
+   Ensures Home, Daily, Me, Gameplay, and Modals share the same
+   balanced proportions and zero unintended gaps or clipping
+   across ultrawide desktop, laptop, tablet, portrait & landscape phones.
    ========================================================= */
-@media (max-width: 619px) and (orientation: portrait) {
-  .gameplay-stage {
-    height: calc(clamp(390px, 67vh, 760px) - 18px) !important;
-    flex: 0 0 auto !important;
+
+/* 1. Home Shell: full viewport width (no right-edge gap on >1480px screens) */
+.home-shell {
+  width: 100% !important;
+  max-width: none !important;
+  inset: 0 !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+}
+.home-topbar {
+  width: 100% !important;
+  padding-inline: clamp(12px, 3vw, 40px) !important;
+}
+.home-bottom-nav {
+  width: 100% !important;
+}
+
+/* 2. Home Main Page: remove fixed relative top shifts that clipped text or left uneven gaps */
+#homeMainPage.active {
+  justify-content: center !important;
+  gap: clamp(10px, 2.2vh, 24px) !important;
+  padding-block: clamp(6px, 1.5vh, 18px) !important;
+}
+#homeMainPage > .home-welcome {
+  position: static !important;
+  top: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#homeMainPage .home-game-title {
+  margin: clamp(2px, 0.8vh, 10px) 0 !important;
+  padding: 0 !important;
+}
+#homeMainPage .home-actions,
+#homeMainPage .home-small-note {
+  position: static !important;
+  top: 0 !important;
+}
+#homeMainPage .home-small-note {
+  padding-top: 2px !important;
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
+  #homeMainPage.active {
+    justify-content: space-evenly !important;
+    gap: 6px !important;
+    padding-block: 4px !important;
+  }
+  #homeMainPage > .home-welcome {
+    top: 0 !important;
+    padding: 0 !important;
+  }
+  #homeMainPage .home-welcome h1 {
+    font-size: clamp(22px, 5.5vw, 29px) !important;
+    margin: 2px 0 !important;
+  }
+  #homeMainPage .home-game-title {
+    margin: 2px 0 !important;
+  }
+  #homeMainPage .home-actions,
+  #homeMainPage .home-small-note {
+    top: 0 !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .home-topbar {
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+  .home-bottom-nav {
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+  .home-content {
+    padding: 4px 16px 6px !important;
+  }
+  #homeMainPage.active {
+    justify-content: center !important;
+    gap: 6px !important;
+    max-width: 720px !important;
+    margin-inline: auto !important;
+    padding-block: 2px !important;
+  }
+  #homeMainPage .home-welcome h1 {
+    font-size: 20px !important;
+    margin: 1px 0 !important;
+  }
+  #homeMainPage .home-mode-card {
+    min-height: 76px !important;
+    padding: 5px 10px !important;
+    gap: 2px !important;
+  }
+  #homeMainPage .home-mode-card .mode-play {
+    padding: 4px 14px !important;
+    font-size: 11px !important;
+  }
+  #homeMainPage .home-game-title {
+    margin: 2px 0 !important;
+  }
+  #homeMainPage .home-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    max-width: 560px !important;
+    gap: 8px !important;
+  }
+  #homeMainPage .home-primary-btn,
+  #homeMainPage .home-secondary-btn {
+    min-height: 38px !important;
+    padding: 4px 10px !important;
+    font-size: 13px !important;
+  }
+  #homeDailyPage.active {
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    max-width: 580px !important;
+  }
+  #homeDailyPage .daily-hero {
+    min-height: 56px !important;
+    padding: 6px 12px !important;
+    gap: 2px !important;
+  }
+  #homeDailyPage .daily-trophy img {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  #homeDailyPage .daily-calendar-card {
+    padding: 8px 12px !important;
+  }
+  #homeDailyPage .daily-weekdays {
+    margin: 6px 0 4px !important;
+  }
+  #homeDailyPage .daily-calendar-grid {
+    gap: 3px 2px !important;
+  }
+  #homeDailyPage .daily-calendar-grid .daily-day,
+  #homeDailyPage .daily-calendar-grid .daily-day.today {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    max-width: 26px !important;
+    font-size: 11px !important;
+  }
+  #homeDailyPage .daily-progress-copy {
+    margin-top: 6px !important;
+  }
+  #homeDailyPage .daily-play-btn {
+    min-height: 36px !important;
+    padding: 6px 14px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* 3. Gameplay App: clean flex column, zero overflow, square board hugging the puzzle */
+.game-app {
+  width: 100% !important;
+  max-width: 1440px !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding:
+    max(6px, env(safe-area-inset-top))
+    clamp(10px, 2.2vw, 28px)
+    max(8px, env(safe-area-inset-bottom)) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: clamp(4px, 0.9vh, 10px) !important;
+  overflow: hidden !important;
+}
+
+.game-app[hidden],
+.home-shell[hidden],
+[hidden] {
+  display: none !important;
+}
+
+.app-header {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: clamp(42px, 5.8vh, 62px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.progress-container-redesign {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: clamp(2px, 0.45vh, 6px) 2px !important;
+}
+
+.hud-bar {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: clamp(32px, 4.4vh, 44px) !important;
+  margin: 0 !important;
+}
+
+.gameplay-stage {
+  position: relative !important;
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  container-type: size !important;
+}
+
+/* Square frosted board card: scales identically to fit the largest 1:1 area
+   without leaving large empty wings or top/bottom dead zones. */
+#boardShell.board-wrapper {
+  --board-size: min(calc(100cqw - 4px), calc(100cqh - 4px), 760px);
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: var(--board-size) !important;
+  height: var(--board-size) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  margin: 0 !important;
+  padding: clamp(6px, 1.8%, 16px) !important;
+  border-radius: clamp(20px, 3.5vw, 42px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+#boardShell .board-svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+}
+
+/* Because #boardShell is always 1:1 square matching #boardSvg, the central
+   cage assembly and keep-out zone stay identically proportioned on every device. */
+#boardShell .cage-assembly {
+  width: 11.04% !important;
+  height: 16.56% !important;
+}
+#boardShell .cage-safe-zone {
+  width: 16% !important;
+  height: 23% !important;
+}
+
+.bottom-controls {
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  max-width: calc(100% - 16px) !important;
+  margin: 0 auto !important;
+}
+
+/* Compact landscape phone gameplay: header, progress, HUD, square board & controls all fit with zero clipping */
+@media (orientation: landscape) and (max-height: 520px) {
+  .game-app {
+    padding: 4px clamp(10px, 2.5vw, 24px) max(4px, env(safe-area-inset-bottom)) !important;
+    gap: 3px !important;
+  }
+  .app-header {
+    min-height: 34px !important;
+  }
+  .game-header-brand-logo {
+    width: 132px !important;
+    max-height: 32px !important;
+    margin-bottom: 0 !important;
+  }
+  .header-title-box {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+  }
+  .level-indicator,
+  .campaign-progress-pill {
+    font-size: 10px !important;
+    padding: 1px 7px !important;
+    white-space: nowrap !important;
+  }
+  .progress-container-redesign {
+    padding: 1px 2px !important;
+  }
+  .progress-meta {
+    font-size: 9px !important;
+  }
+  .progress-track {
+    height: 5px !important;
+  }
+  .hud-bar {
+    min-height: 28px !important;
+  }
+  .arrow-counter-pill {
+    min-height: 28px !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+  }
+  .hearts-container .heart {
+    font-size: 18px !important;
+  }
+  .timer-pill {
+    min-height: 26px !important;
+    font-size: 11px !important;
+  }
+  #boardShell.board-wrapper {
+    padding: 5px !important;
+    border-radius: 18px !important;
+  }
+  .bottom-controls {
+    padding: 3px 8px !important;
+    gap: 7px !important;
+  }
+  .bottom-controls .tool-circle-btn {
+    flex-basis: 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 15px !important;
+  }
+  .bottom-controls .tool-circle-btn .btn-icon {
+    font-size: 15px !important;
+  }
+}
+
+/* Very small portrait phones (<= 380px): maximize puzzle size & prevent crowded HUD */
+@media (max-width: 380px) and (orientation: portrait) {
+  .game-app {
+    padding: max(4px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom)) !important;
+    gap: 4px !important;
+  }
+  .game-header-brand-logo {
+    width: clamp(128px, 42vw, 175px) !important;
+    max-height: 44px !important;
+  }
+  .hud-bar {
+    min-height: 30px !important;
+  }
+  #boardShell.board-wrapper {
+    padding: 6px !important;
+    border-radius: 22px !important;
+  }
+}
+
+/* 4. Scorecard & Overlays on short/landscape screens: never clip top or bottom */
+#starAwardPanel.star-award-panel:not([hidden]) {
+  max-height: 92dvh !important;
+  overflow-y: auto !important;
+}
+@media (max-height: 620px), (orientation: landscape) and (max-height: 560px) {
+  #starAwardPanel.star-award-panel:not([hidden]) {
+    width: min(94vw, 660px) !important;
+    height: auto !important;
+    max-height: 94dvh !important;
+    grid-template-rows: auto !important;
+    padding: 10px 18px 12px !important;
+    gap: 7px !important;
+    border-radius: 24px !important;
+  }
+  #starAwardPanel .scorecard-header {
+    padding: 20px 2% 0 !important;
+  }
+  #starAwardPanel .scorecard-top-stars {
+    top: -4px !important;
+    gap: 6px !important;
+  }
+  #starAwardPanel .scorecard-top-stars img {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  #starAwardPanel .scorecard-top-stars img:nth-child(2) {
+    width: 36px !important;
+    height: 36px !important;
+    margin-bottom: 1px !important;
+  }
+  #starAwardPanel .scorecard-trophy {
+    width: 44px !important;
+    height: 48px !important;
+  }
+  #starAwardPanel .scorecard-flourish,
+  #starAwardPanel .scorecard-sparkle {
+    display: none !important;
+  }
+  #starAwardPanel .scorecard-title-wrap {
+    padding-left: 56px !important;
+  }
+  #starAwardPanel .victory-ribbon {
+    font-size: clamp(19px, 4.8vh, 28px) !important;
+  }
+  #starAwardPanel .victory-level-pill {
+    padding: 3px 14px !important;
+    font-size: 11px !important;
+  }
+  #starAwardPanel .victory-score-row.scorecard-score-row {
+    padding: 7px 14px !important;
+    border-radius: 18px !important;
+  }
+  #starAwardPanel .victory-score-icon {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  #starAwardPanel .victory-score-cell small {
+    font-size: 10px !important;
+  }
+  #starAwardPanel .victory-score-cell strong {
+    font-size: 20px !important;
+  }
+  #starAwardPanel .victory-detail-cell {
+    min-height: 0 !important;
+    padding: 6px 8px !important;
+    border-radius: 14px !important;
+    gap: 6px !important;
+  }
+  #starAwardPanel .victory-detail-cell > img {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  #starAwardPanel .victory-detail-cell small {
+    font-size: 9px !important;
+  }
+  #starAwardPanel .victory-detail-cell strong {
+    font-size: 16px !important;
+  }
+  #starAwardPanel .victory-rating-row.scorecard-rating-row {
+    gap: 2px !important;
+  }
+  #starAwardPanel .star-award-text {
+    font-size: 17px !important;
+  }
+  #starAwardPanel .scorecard-subtitle {
+    font-size: 11px !important;
+  }
+  #starAwardPanel .star-award-stats {
+    padding: 3px 12px !important;
+    font-size: 10px !important;
+  }
+  #starAwardPanel .victory-actions.scorecard-actions {
+    grid-template-columns: 44px minmax(0, 1fr) 44px !important;
+    gap: 10px !important;
+  }
+  #starAwardPanel .victory-icon-btn,
+  #starAwardPanel .victory-next-btn {
+    height: 44px !important;
+    min-height: 44px !important;
+    border-radius: 16px !important;
+  }
+  #starAwardPanel .victory-next-btn {
+    border-radius: 999px !important;
+    font-size: 16px !important;
+  }
+}
+
+@media (max-height: 540px) {
+  #timerExpiredOverlay .timer-expired-card,
+  #gameOverOverlay .out-of-lives-card {
+    max-height: 94dvh !important;
+    overflow-y: auto !important;
   }
 }
