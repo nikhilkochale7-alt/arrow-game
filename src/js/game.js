@@ -4866,7 +4866,14 @@
   if (homeDailyBtn) homeDailyBtn.addEventListener('click',()=>enterGame('challenge',false));
   if (dailyPlayBtn) dailyPlayBtn.addEventListener('click',()=>enterGame('challenge',false));
   if (homeTimerBtn) homeTimerBtn.addEventListener('click',()=>enterGame('timer',false));
-  document.querySelectorAll('[data-home-tab]').forEach(btn=>btn.addEventListener('click',()=>showHomeTab(btn.dataset.homeTab)));
+  document.querySelectorAll('[data-home-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+    if(btn.dataset.homeTab==='store'){
+      document.querySelectorAll('[data-home-tab]').forEach(b=>b.classList.toggle('active',b===btn));
+      openGameStore();
+      return;
+    }
+    showHomeTab(btn.dataset.homeTab);
+  }));
   const subPageTitle = document.getElementById('subPageTitle');
   const subPageContent = document.getElementById('subPageContent');
   const subPageBack = document.getElementById('subPageBack');
@@ -4883,6 +4890,160 @@
   if (subPageBack) subPageBack.addEventListener('click',()=>showHomeTab('main'));
   document.querySelectorAll('[data-lb-mode]').forEach(btn=>btn.addEventListener('click',()=>{leaderboardFilter=btn.dataset.lbMode;document.querySelectorAll('[data-lb-mode]').forEach(b=>b.classList.toggle('active',b===btn));renderLeaderboardRows();}));
 
+
+
+  // =========================================================================
+  // COIN STORE: persistent / session-only backgrounds and arrow cosmetics.
+  // =========================================================================
+  const storeOverlay = document.getElementById('gameStoreOverlay');
+  const storeUseOverlay = document.getElementById('storeUseOverlay');
+  const storeBalance = document.getElementById('storeCoinBalance');
+  const storeFeedback = document.getElementById('storeFeedback');
+  const storeBackgrounds = document.getElementById('storeBackgrounds');
+  const storeArrows = document.getElementById('storeArrows');
+  const storeCatalog = {
+    backgrounds: [
+      { id:'default', name:'Classic Original', price:0, preview:'linear-gradient(135deg,#ffffff,#f8fafc)', palette:['#2563eb','#60a5fa','#f8fafc','#ffffff','#e8ecf4'] },
+      { id:'original-art', name:'Adventure Art', price:50, preview:'url(\'assets/backgrounds/game-background.webp\')', palette:['#754b35','#b98b69','#fff7ee','#f9f1e8','#e7d0b9'] },
+      { id:'candy', name:'Candy Dream', price:50, preview:'linear-gradient(135deg,#f8c5d4,#ffe9ee 55%,#e8c5f0)', palette:['#a94e70','#d98aa5','#fff0f4','#f9dce5','#7b3855'] },
+      { id:'ocean', name:'Ocean Breeze', price:50, preview:'linear-gradient(135deg,#8bd8e8,#d8f7f4 55%,#a4c9ef)', palette:['#176b87','#58b7c8','#effcff','#cceef3','#164e63'] },
+      { id:'sunset', name:'Sunset Glow', price:50, preview:'linear-gradient(135deg,#ffb36b,#ffd6a5 52%,#f08a9d)', palette:['#a64b38','#e68b56','#fff4e8','#f9dfc8','#71372e'] },
+      { id:'forest', name:'Forest Calm', price:50, preview:'linear-gradient(135deg,#9bc7a0,#e4f0cf 55%,#b4d6b8)', palette:['#386b4a','#76a982','#f3f8e9','#dcebd5','#244b35'] },
+      { id:'lavender', name:'Lavender Sky', price:50, preview:'linear-gradient(135deg,#b9a7e8,#eee5ff 55%,#d6c6f4)', palette:['#66539a','#a28bd2','#fbf8ff','#e7def8','#44366d'] },
+      { id:'midnight', name:'Midnight', price:50, preview:'linear-gradient(135deg,#17243d,#394d70 55%,#637ba4)', palette:['#d7e6ff','#8caee8','#18243a','#2b3d5d','#eaf2ff'] }
+    ],
+    arrows: [
+      { id:'glow', name:'Neon Glow', price:50, color:'#a855f7', className:'skin-glow', preview:'linear-gradient(90deg,#8b5cf6,#e879f9)' },
+      { id:'fire', name:'Fire Arrow', price:50, color:'#ff5b24', className:'skin-fire', preview:'linear-gradient(90deg,#ff3d20,#ffb52e)' },
+      { id:'ice', name:'Ice Arrow', price:50, color:'#38bdf8', className:'skin-ice', preview:'linear-gradient(90deg,#38bdf8,#d8f7ff)' },
+      { id:'black', name:'Stealth Black', price:50, color:'#171717', className:'skin-black', preview:'linear-gradient(90deg,#111,#555)' },
+      { id:'red', name:'Ruby Red', price:50, color:'#ef3340', className:'skin-red', preview:'linear-gradient(90deg,#b91c1c,#fb7185)' },
+      { id:'gold', name:'Royal Gold', price:50, color:'#e6a817', className:'skin-gold', preview:'linear-gradient(90deg,#b7791f,#ffe08a)' }
+    ]
+  };
+  let pendingStoreItem = null;
+  let temporaryStoreAppearance = null;
+  const readStoreOwned = () => { try { return JSON.parse(localStorage.getItem('plixStoreOwned') || '{"backgrounds":["default"],"arrows":[]}'); } catch(e) { return {backgrounds:['default'],arrows:[]}; } };
+  const storeOwned = readStoreOwned();
+  const readStoreSelection = () => { try { return JSON.parse(localStorage.getItem('plixStoreSelection') || '{"background":"default","arrow":"default"}'); } catch(e) { return {background:'default',arrow:'default'}; } };
+  const permanentStoreSelection = readStoreSelection();
+
+  function applyStoreAppearance(selection) {
+    const bg = storeCatalog.backgrounds.find(x => x.id === selection.background) || storeCatalog.backgrounds[0];
+    const skin = storeCatalog.arrows.find(x => x.id === selection.arrow);
+    const app = document.getElementById('gameApp');
+    const home = document.getElementById('homeShell');
+    [app,home].forEach(el => { if (el) { el.style.backgroundImage = bg.preview; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center'; } });
+    const [primary,accent,page,panel,border] = bg.palette;
+    const styleRoot = document.documentElement;
+    styleRoot.style.setProperty('--primary', primary);
+    styleRoot.style.setProperty('--primary-light', accent);
+    styleRoot.style.setProperty('--bg-page', page);
+    styleRoot.style.setProperty('--panel', panel);
+    styleRoot.style.setProperty('--card-border', border);
+    if (boardShell) {
+      boardShell.style.background = page;
+      boardShell.style.borderColor = border;
+    }
+    if (skin) {
+      arrowColor = skin.color;
+      if (boardSvg) boardSvg.dataset.arrowSkin = skin.className;
+    } else {
+      if (boardSvg) boardSvg.dataset.arrowSkin = 'skin-default';
+      const savedColor = localStorage.getItem('plixArrowColor');
+      if (savedColor && /^#[0-9a-f]{6}$/i.test(savedColor)) arrowColor = savedColor;
+    }
+    try { localStorage.setItem('plixArrowColor', arrowColor); } catch(e) {}
+    if (typeof renderBoard === 'function') renderBoard();
+  }
+  function activeStoreSelection() { return temporaryStoreAppearance || permanentStoreSelection; }
+  function renderStoreItems() {
+    if (!storeBackgrounds || !storeArrows) return;
+    storeBalance.textContent = (gameMode === 'timer' ? coinBalance : globalCoinBalance).toLocaleString();
+    const renderGroup = (kind, target) => {
+      target.innerHTML = storeCatalog[kind].map(item => {
+        const owned = storeOwned[kind].includes(item.id);
+        const selected = permanentStoreSelection[kind === 'backgrounds' ? 'background' : 'arrow'] === item.id;
+        return `<article class="store-item-card ${selected?'is-equipped':''}">
+          <div class="store-item-preview" style="background:${item.preview}">${kind==='arrows'?`<span class="store-arrow-preview ${item.className}">➜</span>`:'<span class="store-bg-sparkle">✦</span>'}</div>
+          <div class="store-item-info"><strong>${item.name}</strong><small>${selected?'Currently equipped':owned?'Owned':'🪙 '+item.price+' coins'}</small></div>
+          <button type="button" class="store-item-action" data-store-kind="${kind}" data-store-id="${item.id}">${selected?'Selected':owned?'Select':item.price===0?'Get free':'Buy · '+item.price+' 🪙'}</button>
+        </article>`;
+      }).join('');
+    };
+    renderGroup('backgrounds',storeBackgrounds); renderGroup('arrows',storeArrows);
+  }
+  function openGameStore() {
+    if (!storeOverlay) return;
+    temporaryStoreAppearance = null;
+    renderStoreItems(); storeFeedback.textContent = '';
+    storeOverlay.hidden = false; storeOverlay.classList.add('active');
+  }
+  function closeGameStore() {
+    if(storeOverlay){storeOverlay.hidden=true;storeOverlay.classList.remove('active');}
+    const visiblePage = document.querySelector('.home-page.active');
+    const activeTab = visiblePage?.id==='homeDailyPage'?'daily':visiblePage?.id==='homeMePage'?'me':'main';
+    document.querySelectorAll('[data-home-tab]').forEach(b=>b.classList.toggle('active',b.dataset.homeTab===activeTab));
+  }
+  function askStoreDuration(kind,item) {
+    pendingStoreItem={kind,item};
+    document.getElementById('storeUseIcon').textContent = kind==='backgrounds'?'🖼️':'🏹';
+    document.getElementById('storeUseTitle').textContent = `Use ${item.name}?`;
+    document.getElementById('storeUseDescription').textContent = 'Choose whether this look should stay permanently on your device or only until you close the game.';
+    storeUseOverlay.hidden=false; storeUseOverlay.classList.add('active');
+  }
+  async function chooseStoreItem(kind,id) {
+    const item=storeCatalog[kind].find(x=>x.id===id); if(!item)return;
+    const owned=storeOwned[kind].includes(id);
+    if(!owned) {
+      const balance=gameMode==='timer'?coinBalance:globalCoinBalance;
+      if(balance<item.price){storeFeedback.textContent=`Not enough coins. You need ${item.price} coins.`;return;}
+      if(item.price>0 && gameMode==='timer') {
+        coinBalance-=item.price;
+        try{localStorage.setItem('plixCoinBalance',String(coinBalance));}catch(e){}
+        updateCoinUI();
+      } else if(item.price>0) {
+        const result=await applyGlobalWalletTransaction('idea_hint');
+        if(!result.ok){storeFeedback.textContent='Not enough shared coins.';return;}
+      }
+      storeOwned[kind].push(id);
+      try{localStorage.setItem('plixStoreOwned',JSON.stringify(storeOwned));}catch(e){}
+    }
+    storeFeedback.textContent='';
+    askStoreDuration(kind,item); renderStoreItems();
+  }
+  function commitStoreSelection(permanent) {
+    if(!pendingStoreItem)return;
+    const {kind,item}=pendingStoreItem;
+    const key=kind==='backgrounds'?'background':'arrow';
+    const next={...(permanent?permanentStoreSelection:activeStoreSelection()),[key]:item.id};
+    if(permanent) {
+      permanentStoreSelection[key]=item.id;
+      try{localStorage.setItem('plixStoreSelection',JSON.stringify(permanentStoreSelection));}catch(e){}
+      temporaryStoreAppearance=null;
+    } else temporaryStoreAppearance=next;
+    applyStoreAppearance(next);
+    storeUseOverlay.hidden=true;storeUseOverlay.classList.remove('active');
+    pendingStoreItem=null;renderStoreItems();
+    storeFeedback.textContent=permanent?'Saved permanently on this device!':'Applied temporarily for this session.';
+  }
+  document.getElementById('menuStoreBtn')?.addEventListener('click',()=>{if(gameMenuPanel)gameMenuPanel.hidden=true;if(menuToggleBtn)menuToggleBtn.setAttribute('aria-expanded','false');openGameStore();});
+  document.getElementById('closeStoreBtn')?.addEventListener('click',closeGameStore);
+  document.getElementById('storeUseCancelBtn')?.addEventListener('click',()=>{storeUseOverlay.hidden=true;storeUseOverlay.classList.remove('active');pendingStoreItem=null;});
+  document.getElementById('storePermanentBtn')?.addEventListener('click',()=>commitStoreSelection(true));
+  document.getElementById('storeTemporaryBtn')?.addEventListener('click',()=>commitStoreSelection(false));
+  document.querySelectorAll('[data-store-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-store-tab]').forEach(b=>b.classList.toggle('active',b===btn));
+    storeBackgrounds.hidden=btn.dataset.storeTab!=='backgrounds';
+    storeArrows.hidden=btn.dataset.storeTab!=='arrows';
+  }));
+  [storeBackgrounds,storeArrows].forEach(container=>container?.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-store-kind]');if(btn)chooseStoreItem(btn.dataset.storeKind,btn.dataset.storeId);
+  }));
+  // Clicking the dimmed area behaves like the game's other dismissible cards.
+  storeOverlay?.addEventListener('click',e=>{if(e.target===storeOverlay)closeGameStore();});
+  storeUseOverlay?.addEventListener('click',e=>{if(e.target===storeUseOverlay){storeUseOverlay.hidden=true;storeUseOverlay.classList.remove('active');pendingStoreItem=null;}});
+  applyStoreAppearance(permanentStoreSelection);
 
   // Start initial game
   initCharacterUnlock();

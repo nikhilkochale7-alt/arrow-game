@@ -3,7 +3,8 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Arrow Puzzle</title>
   <link rel="stylesheet" href="src/css/styles.css">
 </head>
@@ -11,48 +12,94 @@
 <body>
   <div id="homeShell" class="home-shell">
     <header class="home-topbar">
-      <img class="home-brand-logo" src="assets/cute/arrow-puzzle-brand-brown.png" alt="Arrow Puzzle — Find the path. Clear the board.">
-      <button class="home-settings-shortcut" data-open-page="settings" aria-label="Settings"><img src="assets/ui-icons/me-menu/settings-header-glass.png" alt="" aria-hidden="true"></button>
+      <img class="home-brand-logo" src="assets/cute/arrow-puzzle-brand-brown.png"
+        alt="Arrow Puzzle — Find the path. Clear the board.">
+      <button class="home-settings-shortcut" data-open-page="settings" aria-label="Settings"><img
+          src="assets/ui-icons/me-menu/settings-header-glass.png" alt="" aria-hidden="true"></button>
     </header>
     <main class="home-content">
       <section id="homeMainPage" class="home-page active">
-        <div class="home-welcome"><span class="home-kicker">READY FOR A NEW PUZZLE?</span><h1>ARROW <em>PUZZLE</em></h1><p>Follow every arrow and free the board.</p></div>
-        <div class="home-mode-grid">
-          <button class="home-mode-card daily-card" id="homeDailyBtn" type="button"><span class="mode-art daily-art"><img src="assets/ui-icons/trophy.png" alt="" aria-hidden="true"></span><span class="mode-eyebrow">DAILY CHALLENGE</span><strong id="homeDailyDate">TODAY'S PUZZLE</strong><span class="mode-play">Play <b>→</b></span></button>
-          <button class="home-mode-card timer-card" id="homeTimerBtn" type="button"><span class="mode-art timer-art"><img src="assets/ui-icons/stopwatch.png" alt="" aria-hidden="true"></span><span class="mode-eyebrow">RACE AGAINST TIME</span><strong>TIMER MODE</strong><span class="mode-play">Play <b>→</b></span></button>
+        <div class="home-welcome"><span class="home-kicker">READY FOR A NEW PUZZLE?</span>
+          <h1>ARROW <em>PUZZLE</em></h1>
+          <p>Follow every arrow and free the board.</p>
         </div>
-        <div class="home-game-title"><span class="title-sparkle">✦</span><h2>ARROW PUZZLE</h2><p>One arrow at a time. Think ahead.</p><span class="title-sparkle">✦</span></div>
-        <div class="home-actions"><button id="homeContinueBtn" class="home-primary-btn">Continue Game <span id="homeContinueLevel">Level 1</span></button><button id="homeRestartBtn" class="home-secondary-btn">Level Map</button></div>
+        <div class="home-mode-grid">
+          <button class="home-mode-card daily-card" id="homeDailyBtn" type="button"><span
+              class="mode-art daily-art"><img src="assets/ui-icons/trophy.png" alt="" aria-hidden="true"></span><span
+              class="mode-eyebrow">DAILY CHALLENGE</span><strong id="homeDailyDate">TODAY'S PUZZLE</strong><span
+              class="mode-play">Play <b>→</b></span></button>
+          <button class="home-mode-card timer-card" id="homeTimerBtn" type="button"><span
+              class="mode-art timer-art"><img src="assets/ui-icons/stopwatch.png" alt="" aria-hidden="true"></span><span
+              class="mode-eyebrow">RACE AGAINST TIME</span><strong>TIMER MODE</strong><span class="mode-play">Play
+              <b>→</b></span></button>
+        </div>
+        <div class="home-game-title"><span class="title-sparkle">✦</span>
+          <h2>ARROW PUZZLE</h2>
+          <p>One arrow at a time. Think ahead.</p><span class="title-sparkle">✦</span>
+        </div>
+        <div class="home-actions"><button id="homeContinueBtn" class="home-primary-btn">Continue Game <span
+              id="homeContinueLevel">Level 1</span></button><button id="homeRestartBtn" class="home-secondary-btn">Level
+            Map</button></div>
         <div class="home-small-note">Your progress is saved automatically on this device.</div>
       </section>
       <section id="homeDailyPage" class="home-page daily-page">
-        <div class="daily-hero"><span>✦ DAILY CHALLENGES ✦</span><div class="daily-trophy"><img src="assets/ui-icons/trophy.png" alt="" aria-hidden="true"></div><p>A fresh challenge, every day.</p></div>
-        <div class="daily-calendar-card"><div class="daily-month-row"><strong id="dailyMonthLabel">November 2026</strong><span>⭐ <b id="dailyWinsCount">0</b></span></div><div class="daily-weekdays"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div id="dailyCalendarGrid" class="daily-calendar-grid"></div><p class="daily-progress-copy" id="dailyProgressCopy">Complete today's puzzle to earn a star.</p></div>
+        <div class="daily-hero"><span>✦ DAILY CHALLENGES ✦</span>
+          <div class="daily-trophy"><img src="assets/ui-icons/trophy.png" alt="" aria-hidden="true"></div>
+          <p>A fresh challenge, every day.</p>
+        </div>
+        <div class="daily-calendar-card">
+          <div class="daily-month-row"><strong id="dailyMonthLabel">November 2026</strong><span>⭐ <b
+                id="dailyWinsCount">0</b></span></div>
+          <div class="daily-weekdays">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div id="dailyCalendarGrid" class="daily-calendar-grid"></div>
+          <p class="daily-progress-copy" id="dailyProgressCopy">Complete today's puzzle to earn a star.</p>
+        </div>
         <button id="dailyPlayBtn" class="home-primary-btn daily-play-btn">Play Today's Challenge</button>
       </section>
       <section id="homeMePage" class="home-page me-page">
         <h2 class="me-title">Me</h2>
         <div class="me-card-group">
-          <button class="me-row large" data-open-page="awards"><span class="me-icon trophy"><img src="assets/ui-icons/trophy.png" alt="" aria-hidden="true"></span><span>Awards</span><b>›</b></button>
-          <button class="me-row large" data-open-page="achievements"><span class="me-icon gamepad">🎮</span><span>Achievements</span><b>›</b></button>
+          <button class="me-row large" data-open-page="awards"><span class="me-icon trophy"><img
+                src="assets/ui-icons/trophy.png" alt="" aria-hidden="true"></span><span>Awards</span><b>›</b></button>
+          <button class="me-row large" data-open-page="achievements"><span
+              class="me-icon gamepad">🎮</span><span>Achievements</span><b>›</b></button>
         </div>
         <div class="me-card-group">
-          <button class="me-row" data-open-page="settings"><span class="me-icon blue"><img src="assets/ui-icons/me-menu/settings-header.png" alt="" aria-hidden="true"></span><span>Settings</span><b>›</b></button>
+          <button class="me-row" data-open-page="settings"><span class="me-icon blue"><img
+                src="assets/ui-icons/me-menu/settings-header.png" alt=""
+                aria-hidden="true"></span><span>Settings</span><b>›</b></button>
         </div>
         <div class="me-card-group stacked">
-          <button class="me-row" data-open-page="help"><span class="me-icon green"><span class="menu-help-mark" aria-hidden="true">?</span></span><span>Help</span><b>›</b></button>
-          <button class="me-row" data-open-page="about"><span class="me-icon blue"><img src="assets/ui-icons/me-menu/about-info.png" alt="" aria-hidden="true"></span><span>About Game</span><b>›</b></button>
-          <button class="me-row" data-open-page="privacy"><span class="me-icon purple"><img src="assets/ui-icons/me-menu/privacy-policy.png" alt="" aria-hidden="true"></span><span>Privacy Rights</span><b>›</b></button>
-          <button class="me-row" data-open-page="preferences"><span class="me-icon teal"><img src="assets/ui-icons/me-menu/privacy-lock.png" alt="" aria-hidden="true"></span><span>Privacy Preferences</span><b>›</b></button>
+          <button class="me-row" data-open-page="help"><span class="me-icon green"><span class="menu-help-mark"
+                aria-hidden="true">?</span></span><span>Help</span><b>›</b></button>
+          <button class="me-row" data-open-page="about"><span class="me-icon blue"><img
+                src="assets/ui-icons/me-menu/about-info.png" alt="" aria-hidden="true"></span><span>About
+              Game</span><b>›</b></button>
+          <button class="me-row" data-open-page="privacy"><span class="me-icon purple"><img
+                src="assets/ui-icons/me-menu/privacy-policy.png" alt="" aria-hidden="true"></span><span>Privacy
+              Rights</span><b>›</b></button>
+          <button class="me-row" data-open-page="preferences"><span class="me-icon teal"><img
+                src="assets/ui-icons/me-menu/privacy-lock.png" alt="" aria-hidden="true"></span><span>Privacy
+              Preferences</span><b>›</b></button>
         </div>
       </section>
       <section id="homeSubPage" class="home-page sub-page">
-        <div class="sub-page-header"><button id="subPageBack" aria-label="Back">‹</button><h2 id="subPageTitle">Settings</h2></div>
+        <div class="sub-page-header"><button id="subPageBack" aria-label="Back">‹</button>
+          <h2 id="subPageTitle">Settings</h2>
+        </div>
         <div id="subPageContent" class="sub-page-content"></div>
       </section>
     </main>
-    <nav class="home-bottom-nav" aria-label="Main navigation"><button class="active" data-home-tab="main" aria-label="Home"><img src="assets/ui-icons/home.svg" alt="" aria-hidden="true"><span>Home</span></button><button data-home-tab="daily"><img src="assets/ui-icons/calendar.svg" alt="" aria-hidden="true"><span>Daily</span></button><button data-home-tab="me"><img src="assets/ui-icons/profile.svg" alt="" aria-hidden="true"><span>Me</span></button></nav>
-  <div id="levelMapOverlay" class="modal-overlay">
+    <nav class="home-bottom-nav" aria-label="Main navigation"><button class="active" data-home-tab="main"
+        aria-label="Home"><img src="assets/ui-icons/home.svg" alt=""
+          aria-hidden="true"><span>Home</span></button><button data-home-tab="daily" aria-label="Daily"><img
+          src="assets/ui-icons/calendar.svg" alt="" aria-hidden="true"><span>Daily</span></button><button
+        data-home-tab="store" aria-label="Store"><img src="assets/ui-icons/store.svg" alt=""
+          aria-hidden="true"><span>Store</span></button><button data-home-tab="me" aria-label="Me"><img
+          src="assets/ui-icons/profile.svg" alt="" aria-hidden="true"><span>Me</span></button></nav>
+    <div id="levelMapOverlay" class="modal-overlay">
       <div class="modal-card level-map-card">
         <div class="level-map-header">
           <div class="level-map-title-group">
@@ -65,12 +112,45 @@
         <div class="level-map-legend" aria-label="Level map legend">
           <span><i class="map-dot map-current"></i> PREVIOUSLY WON</span>
           <span><i class="map-dot map-won"></i> CURRENT LEVEL</span>
-          
+
         </div>
         <div class="level-map-grid" id="levelMapGrid">
           <!-- Populated dynamically: current level and previously won levels are labelled -->
         </div>
       </div>
+    </div>
+  </div>
+
+
+  <div id="gameStoreOverlay" class="modal-overlay store-overlay" aria-label="Game store" hidden>
+    <div class="modal-card game-store-card">
+      <div class="store-header">
+        <div><span class="store-eyebrow">MAKE IT YOURS</span>
+          <h2 class="modal-title">✨ Game Store</h2>
+          <p class="modal-desc">Buy a look, then choose how you want to use it.</p>
+        </div>
+        <button id="closeStoreBtn" class="icon-circle-btn store-close" type="button" aria-label="Close store">✕</button>
+      </div>
+      <div class="store-wallet">🪙 <strong id="storeCoinBalance">0</strong> <span>shared coins</span></div>
+      <div class="store-tabs" role="tablist"><button class="store-tab active" data-store-tab="backgrounds"
+          type="button">Backgrounds</button><button class="store-tab" data-store-tab="arrows" type="button">Arrow
+          styles</button></div>
+      <div id="storeBackgrounds" class="store-items"></div>
+      <div id="storeArrows" class="store-items" hidden></div>
+      <p id="storeFeedback" class="shop-feedback store-feedback" aria-live="polite"></p>
+    </div>
+  </div>
+  <div id="storeUseOverlay" class="modal-overlay store-use-overlay" aria-label="Choose appearance duration" hidden>
+    <div class="modal-card compact-confirm-card store-use-card">
+      <div class="modal-hero-icon win" id="storeUseIcon">🎨</div>
+      <h2 class="modal-title" id="storeUseTitle">Use this look?</h2>
+      <p class="modal-desc" id="storeUseDescription">Choose whether this look should stay permanently or only for this
+        session.</p>
+      <div class="store-use-options">
+        <button id="storePermanentBtn" class="modal-primary-btn" type="button">♾️ Make Permanent</button>
+        <button id="storeTemporaryBtn" class="modal-secondary-btn" type="button">⏳ Temporary</button>
+      </div>
+      <button id="storeUseCancelBtn" class="store-cancel-btn" type="button">Cancel</button>
     </div>
   </div>
 
@@ -86,16 +166,19 @@
           </svg>
         </button>
         <div id="gameMenuPanel" class="game-menu-panel" hidden>
-          <button id="menuHomeBtn" type="button"><img src="assets/ui-icons/home.svg" alt="" aria-hidden="true"><span>Home</span></button>
+          <button id="menuHomeBtn" type="button"><img src="assets/ui-icons/home.svg" alt=""
+              aria-hidden="true"><span>Home</span></button>
           <button id="menuMuteBtn" type="button">🔊 <span>Mute sound</span></button>
-          
+          <button id="menuStoreBtn" type="button">🛍️ <span>Game Store</span></button>
+
           <button id="menuModeBtn" type="button">🎮 <span>Change mode</span></button>
           <button id="menuLeaderboardBtn" type="button">🏆 <span>Leaderboard &amp; records</span></button>
           <button id="menuRestartBtn" type="button">↻ <span>Restart level</span></button>
         </div>
       </div>
       <div class="header-title-box">
-        <img class="game-header-brand-logo" src="assets/cute/arrow-puzzle-brand-brown.png" alt="Arrow Puzzle — Find the path. Clear the board.">
+        <img class="game-header-brand-logo" src="assets/cute/arrow-puzzle-brand-brown.png"
+          alt="Arrow Puzzle — Find the path. Clear the board.">
         <div class="level-indicator">
           <span id="levelLabel">Level 1 / 200</span>
         </div>
@@ -139,7 +222,7 @@
         </div>
       </div>
     </div>
-<!-- MODE SELECTOR: Normal mode has no timer or coin HUD. -->
+    <!-- MODE SELECTOR: Normal mode has no timer or coin HUD. -->
     <div id="modeOverlay" class="modal-overlay" aria-label="Choose game mode">
       <div class="modal-card mode-card">
         <div class="modal-hero-icon win">🎮</div>
@@ -158,7 +241,8 @@
         </div>
         <label id="timerPlayerNameWrap" class="player-name-wrap" for="timerPlayerName">
           <span>Player name</span>
-          <input id="timerPlayerName" type="text" maxlength="18" autocomplete="nickname" placeholder="Enter a new player name" />
+          <input id="timerPlayerName" type="text" maxlength="18" autocomplete="nickname"
+            placeholder="Enter a new player name" />
         </label>
         <label class="player-name-wrap saved-player-wrap" for="savedPlayerSelect">
           <span>Or continue with an existing player</span>
@@ -198,9 +282,11 @@
         <div class="timer-up-ribbon">
           <span class="timer-up-ribbon-fold timer-up-ribbon-fold-left" aria-hidden="true"></span>
           <span class="timer-up-ribbon-fold timer-up-ribbon-fold-right" aria-hidden="true"></span>
-          <img class="timer-up-ribbon-flourish timer-up-flourish-left" src="assets/time-up/sparkle.svg" alt="" aria-hidden="true">
+          <img class="timer-up-ribbon-flourish timer-up-flourish-left" src="assets/time-up/sparkle.svg" alt=""
+            aria-hidden="true">
           <h2 id="timerExpiredTitle" class="modal-title">Time's Up!</h2>
-          <img class="timer-up-ribbon-flourish timer-up-flourish-right" src="assets/time-up/sparkle.svg" alt="" aria-hidden="true">
+          <img class="timer-up-ribbon-flourish timer-up-flourish-right" src="assets/time-up/sparkle.svg" alt=""
+            aria-hidden="true">
         </div>
 
         <p id="timerExpiredDesc" class="modal-desc timer-up-desc">
@@ -249,7 +335,8 @@
         <button id="dailyExitBtn" class="modal-secondary-btn daily-exit-button" type="button">EXIT</button>
       </div>
     </div>
-    <div id="dailyExitConfirmOverlay" class="modal-overlay daily-flow-overlay" aria-label="Confirm exit Daily Challenge">
+    <div id="dailyExitConfirmOverlay" class="modal-overlay daily-flow-overlay"
+      aria-label="Confirm exit Daily Challenge">
       <div class="modal-card daily-flow-card daily-exit-confirm-card" role="dialog" aria-modal="true">
         <div class="modal-hero-icon">🚪</div>
         <h2 class="modal-title">Are you sure you want to exit?</h2>
@@ -273,21 +360,21 @@
         <svg id="boardSvg" class="board-svg" viewBox="0 0 578 578" role="img"
           aria-label="Arrow puzzle shape board"></svg>
 
-      <!-- Invisible keep-out area stays aligned with the board. -->
-      <div id="cageSafeZone" class="cage-safe-zone" aria-hidden="true"></div>
+        <!-- Invisible keep-out area stays aligned with the board. -->
+        <div id="cageSafeZone" class="cage-safe-zone" aria-hidden="true"></div>
 
-      <!-- One shared assembly: frame and rescue character always move/zoom together. -->
-      <div id="cageAssembly" class="cage-assembly" aria-label="Rescue character frame">
-        <aside class="character-unlock-panel" id="characterUnlockPanel" aria-label="Rescue Hero">
-          <div class="character-frame-container" id="characterFrameContainer">
-            <video id="characterFrameImage" class="character-frame-image" src="assets/character/character-unlock.webm"
-              poster="assets/character/character-unlock-poster.png" autoplay loop muted playsinline preload="auto"
-              disablepictureinpicture aria-label="Rescue hero animation"></video>
-            <img id="characterFrameWebp" class="character-frame-image" src="assets/character/character-unlock.webp"
-              alt="Rescue hero animation" hidden>
-          </div>
-        </aside>
-      </div>
+        <!-- One shared assembly: frame and rescue character always move/zoom together. -->
+        <div id="cageAssembly" class="cage-assembly" aria-label="Rescue character frame">
+          <aside class="character-unlock-panel" id="characterUnlockPanel" aria-label="Rescue Hero">
+            <div class="character-frame-container" id="characterFrameContainer">
+              <video id="characterFrameImage" class="character-frame-image" src="assets/character/character-unlock.webm"
+                poster="assets/character/character-unlock-poster.png" autoplay loop muted playsinline preload="auto"
+                disablepictureinpicture aria-label="Rescue hero animation"></video>
+              <img id="characterFrameWebp" class="character-frame-image" src="assets/character/character-unlock.webp"
+                alt="Rescue hero animation" hidden>
+            </div>
+          </aside>
+        </div>
       </main>
 
 
@@ -327,17 +414,33 @@
         <div id="arrowThicknessPanel" class="arrow-custom-popover arrow-size-popover" hidden>
           <span class="arrow-color-title">Arrow size</span>
           <div class="arrow-size-presets" role="group" aria-label="Choose arrow size">
-            <button type="button" class="arrow-size-choice" data-arrow-size-scale="0.75" aria-label="Small arrow size" title="Small">
-              <svg viewBox="0 0 42 20" aria-hidden="true"><path d="M4 10 H31 M24 4 L32 10 L24 16" fill="none" stroke="#76563F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Small</span>
+            <button type="button" class="arrow-size-choice" data-arrow-size-scale="0.75" aria-label="Small arrow size"
+              title="Small">
+              <svg viewBox="0 0 42 20" aria-hidden="true">
+                <path d="M4 10 H31 M24 4 L32 10 L24 16" fill="none" stroke="#76563F" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg><span>Small</span>
             </button>
-            <button type="button" class="arrow-size-choice is-selected" data-arrow-size-scale="1" aria-label="Current arrow size" title="Current">
-              <svg viewBox="0 0 42 20" aria-hidden="true"><path d="M4 10 H31 M24 4 L32 10 L24 16" fill="none" stroke="#76563F" stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Current</span>
+            <button type="button" class="arrow-size-choice is-selected" data-arrow-size-scale="1"
+              aria-label="Current arrow size" title="Current">
+              <svg viewBox="0 0 42 20" aria-hidden="true">
+                <path d="M4 10 H31 M24 4 L32 10 L24 16" fill="none" stroke="#76563F" stroke-width="3.25"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg><span>Current</span>
             </button>
-            <button type="button" class="arrow-size-choice" data-arrow-size-scale="1.25" aria-label="Large arrow size" title="Large">
-              <svg viewBox="0 0 42 20" aria-hidden="true"><path d="M4 10 H31 M24 4 L32 10 L24 16" fill="none" stroke="#76563F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Large</span>
+            <button type="button" class="arrow-size-choice" data-arrow-size-scale="1.25" aria-label="Large arrow size"
+              title="Large">
+              <svg viewBox="0 0 42 20" aria-hidden="true">
+                <path d="M4 10 H31 M24 4 L32 10 L24 16" fill="none" stroke="#76563F" stroke-width="4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg><span>Large</span>
             </button>
-            <button type="button" class="arrow-size-choice" data-arrow-size-scale="1.5" aria-label="Extra large arrow size" title="Extra large">
-              <svg viewBox="0 0 42 20" aria-hidden="true"><path d="M4 10 H31 M24 4 L32 10 L24 16" fill="none" stroke="#76563F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>XL</span>
+            <button type="button" class="arrow-size-choice" data-arrow-size-scale="1.5"
+              aria-label="Extra large arrow size" title="Extra large">
+              <svg viewBox="0 0 42 20" aria-hidden="true">
+                <path d="M4 10 H31 M24 4 L32 10 L24 16" fill="none" stroke="#76563F" stroke-width="5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg><span>XL</span>
             </button>
           </div>
           <label for="arrowThicknessRange">Custom size <strong id="arrowThicknessValue">100%</strong></label>
@@ -359,13 +462,20 @@
         <div id="arrowColorPanel" class="arrow-custom-popover arrow-color-popover" hidden>
           <span class="arrow-color-title">Arrow color</span>
           <div class="arrow-color-swatches">
-            <button type="button" class="arrow-color-swatch is-selected" data-arrow-color="#76563F" aria-label="Warm brown" title="Warm brown (#76563F)"></button>
-            <button type="button" class="arrow-color-swatch" data-arrow-color="#4b2418" aria-label="Chocolate brown" title="Chocolate"></button>
-            <button type="button" class="arrow-color-swatch" data-arrow-color="#A85B2C" aria-label="Caramel" title="Caramel"></button>
-            <button type="button" class="arrow-color-swatch" data-arrow-color="#D18A32" aria-label="Golden amber" title="Gold"></button>
-            <button type="button" class="arrow-color-swatch" data-arrow-color="#C85D78" aria-label="Rose pink" title="Rose"></button>
-            <button type="button" class="arrow-color-swatch" data-arrow-color="#668B55" aria-label="Leaf green" title="Green"></button>
-            <button type="button" class="arrow-color-swatch" data-arrow-color="#527DAA" aria-label="Sky blue" title="Blue"></button>
+            <button type="button" class="arrow-color-swatch is-selected" data-arrow-color="#76563F"
+              aria-label="Warm brown" title="Warm brown (#76563F)"></button>
+            <button type="button" class="arrow-color-swatch" data-arrow-color="#4b2418" aria-label="Chocolate brown"
+              title="Chocolate"></button>
+            <button type="button" class="arrow-color-swatch" data-arrow-color="#A85B2C" aria-label="Caramel"
+              title="Caramel"></button>
+            <button type="button" class="arrow-color-swatch" data-arrow-color="#D18A32" aria-label="Golden amber"
+              title="Gold"></button>
+            <button type="button" class="arrow-color-swatch" data-arrow-color="#C85D78" aria-label="Rose pink"
+              title="Rose"></button>
+            <button type="button" class="arrow-color-swatch" data-arrow-color="#668B55" aria-label="Leaf green"
+              title="Green"></button>
+            <button type="button" class="arrow-color-swatch" data-arrow-color="#527DAA" aria-label="Sky blue"
+              title="Blue"></button>
           </div>
         </div>
       </div>
@@ -401,7 +511,7 @@
     </div>
 
     <!-- LEVEL MAP MODAL (1-200 LEVELS) -->
-    
+
 
     <!-- CONFIRM EXTRA HINT PURCHASE -->
     <div id="hintPurchaseOverlay" class="modal-overlay" aria-label="Buy an idea hint">
@@ -434,13 +544,54 @@
     <div id="leaderboardOverlay" class="modal-overlay" aria-label="Challenge and timer leaderboard">
       <div class="modal-card leaderboard-card">
         <div class="level-map-header">
-          <div class="level-map-title-group"><h2 class="modal-title" style="margin:0">🏆 Timer Mode Leaderboard</h2><small>One entry per player · best Timer Mode progress</small></div>
-          <button id="closeLeaderboardBtn" class="icon-circle-btn" type="button" aria-label="Close leaderboard">✕</button>
+          <div class="level-map-title-group">
+            <h2 class="modal-title" style="margin:0">🏆 Timer Mode Leaderboard</h2><small>One entry per player · best
+              Timer Mode progress</small>
+          </div>
+          <button id="closeLeaderboardBtn" class="icon-circle-btn" type="button"
+            aria-label="Close leaderboard">✕</button>
         </div>
         <div class="leaderboard-mode-tabs"><button class="active" data-lb-mode="timer">Timer Mode</button></div>
-        <div class="leaderboard-table-wrap"><table class="leaderboard-table"><thead><tr><th>RANK</th><th>PLAYER</th><th>MODE</th><th>LEVEL</th><th>BEST SCORE</th><th>WINS</th><th>🏆</th></tr></thead><tbody id="leaderboardRows"><tr><td colspan="7">No challenge records yet. Win a challenge to appear here.</td></tr></tbody></table></div>
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>RANK</th>
+                <th>PLAYER</th>
+                <th>MODE</th>
+                <th>LEVEL</th>
+                <th>BEST SCORE</th>
+                <th>WINS</th>
+                <th>🏆</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardRows">
+              <tr>
+                <td colspan="7">No challenge records yet. Win a challenge to appear here.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <h3 class="records-section-title">Recent Timer Mode Wins</h3>
-        <div class="leaderboard-table-wrap history-table-wrap"><table class="leaderboard-table history-table"><thead><tr><th>DATE</th><th>PLAYER</th><th>MODE</th><th>LEVEL</th><th>SCORE</th><th>STARS</th></tr></thead><tbody id="leaderboardHistoryRows"><tr><td colspan="6">No completed challenges yet.</td></tr></tbody></table></div>
+        <div class="leaderboard-table-wrap history-table-wrap">
+          <table class="leaderboard-table history-table">
+            <thead>
+              <tr>
+                <th>DATE</th>
+                <th>PLAYER</th>
+                <th>MODE</th>
+                <th>LEVEL</th>
+                <th>SCORE</th>
+                <th>STARS</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardHistoryRows">
+              <tr>
+                <td colspan="6">No completed challenges yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p class="leaderboard-sync-note" id="leaderboardSyncNote">Connecting to the game records database…</p>
       </div>
     </div>
@@ -470,14 +621,16 @@
         <div class="out-of-lives-offer-line">
           <img class="out-of-lives-coin-stack" src="assets/out-of-lives/coin-stack.svg" alt="" aria-hidden="true">
           <p class="out-of-lives-prompt">Spend <strong>50 coins</strong> to buy one life and continue.</p>
-          <img class="out-of-lives-sparkle offer-sparkle" src="assets/out-of-lives/sparkle.svg" alt="" aria-hidden="true">
+          <img class="out-of-lives-sparkle offer-sparkle" src="assets/out-of-lives/sparkle.svg" alt=""
+            aria-hidden="true">
         </div>
         <p id="lifeShopFeedback" class="shop-feedback out-of-lives-feedback" aria-live="polite"></p>
 
         <button id="buyLifeReviveBtn" class="modal-primary-btn timer-mode-only out-of-lives-buy-btn" type="button">
           <img src="assets/out-of-lives/heart-plus.svg" alt="" aria-hidden="true">
           <span class="out-of-lives-buy-label">BUY 1 LIFE</span>
-          <span class="out-of-lives-price"><img src="assets/out-of-lives/coin.svg" alt="" aria-hidden="true"><strong>50</strong></span>
+          <span class="out-of-lives-price"><img src="assets/out-of-lives/coin.svg" alt=""
+              aria-hidden="true"><strong>50</strong></span>
         </button>
 
         <button id="reviveBtn" class="modal-primary-btn out-of-lives-retry-btn" type="button">
@@ -492,82 +645,86 @@
       </div>
     </div>
 
-  <!-- Full-screen congratulations clip with a one-frame, responsive score card. -->
-  <div id="celebrationOverlay" class="celebration-overlay" aria-live="polite" aria-label="Congratulations">
-    <video id="unlockCelebrationVideo" class="celebration-image unlock-celebration-video"
-      src="assets/character/character-unlocked-celebration.mp4" playsinline webkit-playsinline x5-playsinline
-      preload="auto" disablepictureinpicture aria-label="Congratulations celebration" hidden></video>
+    <!-- Full-screen congratulations clip with a one-frame, responsive score card. -->
+    <div id="celebrationOverlay" class="celebration-overlay" aria-live="polite" aria-label="Congratulations">
+      <video id="unlockCelebrationVideo" class="celebration-image unlock-celebration-video"
+        src="assets/character/character-unlocked-celebration.mp4" playsinline webkit-playsinline x5-playsinline
+        preload="auto" disablepictureinpicture aria-label="Congratulations celebration" hidden></video>
 
-    <div id="starAwardPanel" class="star-award-panel scorecard-premium" hidden>
-      <div class="scorecard-header">
-        <div id="starAwardIcons" class="star-award-icons scorecard-top-stars" aria-label="Level stars">
-          <img src="assets/scorecard/star-gold.svg" alt="">
-          <img src="assets/scorecard/star-gold.svg" alt="">
-          <img src="assets/scorecard/star-gold.svg" alt="">
+      <div id="starAwardPanel" class="star-award-panel scorecard-premium" hidden>
+        <div class="scorecard-header">
+          <div id="starAwardIcons" class="star-award-icons scorecard-top-stars" aria-label="Level stars">
+            <img src="assets/scorecard/star-gold.svg" alt="">
+            <img src="assets/scorecard/star-gold.svg" alt="">
+            <img src="assets/scorecard/star-gold.svg" alt="">
+          </div>
+          <div class="scorecard-title-wrap">
+            <img class="scorecard-trophy" src="assets/scorecard/trophy.svg" alt="" aria-hidden="true">
+            <div class="scorecard-title-stack">
+              <div class="victory-ribbon">LEVEL COMPLETE!</div>
+              <div class="victory-level-pill"><span id="victoryLevelValue">LEVEL 1</span></div>
+            </div>
+          </div>
+          <img class="scorecard-sparkle scorecard-sparkle-left" src="assets/scorecard/sparkle.svg" alt=""
+            aria-hidden="true">
+          <img class="scorecard-sparkle scorecard-sparkle-right" src="assets/scorecard/sparkle.svg" alt=""
+            aria-hidden="true">
+          <img class="scorecard-flourish scorecard-flourish-left" src="assets/scorecard/leaf-sprig.svg" alt=""
+            aria-hidden="true">
+          <img class="scorecard-flourish scorecard-flourish-right" src="assets/scorecard/leaf-sprig.svg" alt=""
+            aria-hidden="true">
         </div>
-        <div class="scorecard-title-wrap">
-          <img class="scorecard-trophy" src="assets/scorecard/trophy.svg" alt="" aria-hidden="true">
-          <div class="scorecard-title-stack">
-            <div class="victory-ribbon">LEVEL COMPLETE!</div>
-            <div class="victory-level-pill"><span id="victoryLevelValue">LEVEL 1</span></div>
+
+        <div class="victory-score-row scorecard-score-row">
+          <div class="victory-score-cell">
+            <img class="victory-score-icon" src="assets/scorecard/star-medal.svg" alt="" aria-hidden="true">
+            <div><small>SCORE</small><strong id="victoryScoreValue">0</strong></div>
+          </div>
+          <div class="victory-score-cell">
+            <img class="victory-score-icon" src="assets/scorecard/crown.svg" alt="" aria-hidden="true">
+            <div><small>BEST SCORE</small><strong id="victoryBestScoreValue">0</strong></div>
           </div>
         </div>
-        <img class="scorecard-sparkle scorecard-sparkle-left" src="assets/scorecard/sparkle.svg" alt="" aria-hidden="true">
-        <img class="scorecard-sparkle scorecard-sparkle-right" src="assets/scorecard/sparkle.svg" alt="" aria-hidden="true">
-        <img class="scorecard-flourish scorecard-flourish-left" src="assets/scorecard/leaf-sprig.svg" alt="" aria-hidden="true">
-        <img class="scorecard-flourish scorecard-flourish-right" src="assets/scorecard/leaf-sprig.svg" alt="" aria-hidden="true">
-      </div>
 
-      <div class="victory-score-row scorecard-score-row">
-        <div class="victory-score-cell">
-          <img class="victory-score-icon" src="assets/scorecard/star-medal.svg" alt="" aria-hidden="true">
-          <div><small>SCORE</small><strong id="victoryScoreValue">0</strong></div>
+        <div class="victory-detail-grid scorecard-detail-grid">
+          <div class="victory-detail-cell">
+            <img src="assets/scorecard/stopwatch.svg" alt="" aria-hidden="true">
+            <div><small>TIME</small><strong id="victoryTimeValue">0:00</strong></div>
+          </div>
+          <div class="victory-detail-cell">
+            <img src="assets/scorecard/heart.svg" alt="" aria-hidden="true">
+            <div><small>LIVES LEFT</small><strong id="victoryHeartsValue">3/3</strong></div>
+          </div>
+          <div class="victory-detail-cell">
+            <img src="assets/scorecard/moves.svg" alt="" aria-hidden="true">
+            <div><small>MOVES</small><strong id="victoryMovesValue">0</strong></div>
+          </div>
         </div>
-        <div class="victory-score-cell">
-          <img class="victory-score-icon" src="assets/scorecard/crown.svg" alt="" aria-hidden="true">
-          <div><small>BEST SCORE</small><strong id="victoryBestScoreValue">0</strong></div>
-        </div>
-      </div>
 
-      <div class="victory-detail-grid scorecard-detail-grid">
-        <div class="victory-detail-cell">
-          <img src="assets/scorecard/stopwatch.svg" alt="" aria-hidden="true">
-          <div><small>TIME</small><strong id="victoryTimeValue">0:00</strong></div>
+        <div class="victory-rating-row scorecard-rating-row">
+          <div class="scorecard-cleared-title">
+            <img src="assets/scorecard/sparkle.svg" alt="" aria-hidden="true">
+            <strong id="starAwardText" class="star-award-text">LEVEL CLEARED!</strong>
+            <img src="assets/scorecard/sparkle.svg" alt="" aria-hidden="true">
+          </div>
+          <p class="scorecard-subtitle">You did it! Keep going and take on the next challenge!</p>
+          <span id="starAwardStats" class="star-award-stats">0 lives lost • 0 moves</span>
         </div>
-        <div class="victory-detail-cell">
-          <img src="assets/scorecard/heart.svg" alt="" aria-hidden="true">
-          <div><small>LIVES LEFT</small><strong id="victoryHeartsValue">3/3</strong></div>
-        </div>
-        <div class="victory-detail-cell">
-          <img src="assets/scorecard/moves.svg" alt="" aria-hidden="true">
-          <div><small>MOVES</small><strong id="victoryMovesValue">0</strong></div>
-        </div>
-      </div>
 
-      <div class="victory-rating-row scorecard-rating-row">
-        <div class="scorecard-cleared-title">
-          <img src="assets/scorecard/sparkle.svg" alt="" aria-hidden="true">
-          <strong id="starAwardText" class="star-award-text">LEVEL CLEARED!</strong>
-          <img src="assets/scorecard/sparkle.svg" alt="" aria-hidden="true">
+        <div class="victory-actions scorecard-actions">
+          <button id="victoryHomeBtn" class="victory-icon-btn" aria-label="Go to home page" title="Home">
+            <img src="assets/scorecard/home.svg" alt="">
+          </button>
+          <button id="victoryNextBtn" class="victory-next-btn">NEXT LEVEL <span>→</span></button>
+          <button id="victoryReplayBtn" class="victory-icon-btn" aria-label="Replay level" title="Replay level">
+            <img src="assets/scorecard/restart.svg" alt="">
+          </button>
         </div>
-        <p class="scorecard-subtitle">You did it! Keep going and take on the next challenge!</p>
-        <span id="starAwardStats" class="star-award-stats">0 lives lost • 0 moves</span>
       </div>
-
-      <div class="victory-actions scorecard-actions">
-        <button id="victoryHomeBtn" class="victory-icon-btn" aria-label="Go to home page" title="Home">
-          <img src="assets/scorecard/home.svg" alt="">
-        </button>
-        <button id="victoryNextBtn" class="victory-next-btn">NEXT LEVEL <span>→</span></button>
-        <button id="victoryReplayBtn" class="victory-icon-btn" aria-label="Replay level" title="Replay level">
-          <img src="assets/scorecard/restart.svg" alt="">
-        </button>
-      </div>
+      <canvas id="confettiCanvas" aria-hidden="true"></canvas>
     </div>
-    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
-  </div>
-  <script src="src/js/api-config.js"></script>
-  <script src="src/js/game.js"></script>
+    <script src="src/js/api-config.js"></script>
+    <script src="src/js/game.js"></script>
 </body>
 
 </html>
